@@ -15,16 +15,16 @@ Jogo de sudoku 6×6 (blocos 2×3) em **arquivo HTML único, zero dependências d
 ## Desenvolvimento
 
 ```sh
-node --test tests/*.test.mjs   # suíte: 5 testes (gerador, solver, dicas ponderadas)
+node --test tests/*.test.mjs   # suíte: 9 testes (gerador, solver, dicas ponderadas, trava do pad)
 ```
 
-Os testes importam as funções puras do jogo em `tests/lib/loadGame.mjs` — afirmam comportamento real, sem mocks.
+Os testes carregam o `<script>` inline do jogo via `tests/harness.mjs` (VM + stubs de DOM) e afirmam comportamento real, sem mocks de lógica.
 
 ## Estrutura
 
 | Arquivo | Descrição |
 |---|---|
-| `sudoku_6x6_v7.html` | Jogo atual (single-file, zero dependências) |
+| `sudoku_6x6.html` | Jogo atual (single-file, zero dependências; arquivo único canônico desde a v8) |
 | `sudoku_6x6_v6.html` | Versão anterior (preservada para referência) |
 | `tests/` | Suíte de testes Node (sem dependências) |
 | `ROADMAP.md` | Histórico entregue + itens futuros (run mode, extra-difícil, recordes) |
@@ -32,7 +32,7 @@ Os testes importam as funções puras do jogo em `tests/lib/loadGame.mjs` — af
 ## Deploy
 
 ```sh
-scp sudoku_6x6_v7.html VPS:/opt/casa-girassois/site/armelfelipe/sudoku6/index.html
+scp sudoku_6x6.html VPS:/opt/casa-girassois/site/armelfelipe/sudoku6/index.html
 ```
 
 Caddy lê do disco a cada request — sem reload. Verificar md5 local == remoto e smoke test em `https://armelfelipe.com.br/sudoku6/`.

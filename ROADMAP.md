@@ -21,6 +21,20 @@ Cópia canônica deste arquivo; original de trabalho em `/Users/mac/.opencode/pl
 - [x] Roadmap (este arquivo)
 - [x] Testes: `tests/` (Node `node:test` + harness de DOM stub); suíte: 5 testes
 
+## v8 — concluída em 2026-12-20/21
+- [x] Botões de número travam quando as 6 posições do número estão completas:
+      cor padrão diferente + não selecionáveis (clique e teclado); apagar
+      desbloqueia; novo jogo reseta (`refreshPad` + guarda em `put`)
+- [x] Arquivo único canônico `sudoku_6x6.html` (fim do esquema "novo arquivo por
+      versão"); versão registrada no footer; tag + release GitHub por versão
+- [x] Testes: `tests/padlock.test.mjs` (4 testes); suíte total: 9 verdes
+      (`node --test tests/*.test.mjs`)
+
+## Futuro — dispersão de dicas
+- [ ] Com mais de uma dica no jogo, nova dica nunca pode cair na mesma linha,
+      coluna ou célula da dica anterior (regra registrada; implementar em
+      `pickHintTarget`/`hint`)
+
 ## Futuro — run mode
 - [ ] Modo run: 5 fácil → 5 médio → 5 difícil (15 jogos; decisão confirmada)
 - [ ] Perder no run encerra a sequência (proposto — confirmar)
@@ -37,7 +51,7 @@ Cópia canônica deste arquivo; original de trabalho em `/Users/mac/.opencode/pl
 - [ ] Guardar top 5 por modo em localStorage (proposto — confirmar)
 
 ## Questões em aberto
-- Convenção de versão: novo arquivo (`sudoku_6x6_v7.html`) vs. editar a v6? → resolvido: arquivo novo por versão
+- Convenção de versão: novo arquivo vs. arquivo único? → resolvido em v8: arquivo único canônico `sudoku_6x6.html`
 - Run: o que fazer ao perder (encerrar — proposto — ou reiniciar a fase)?
 - Recordes: quantos guardar por modo?
 
@@ -51,3 +65,6 @@ Cópia canônica deste arquivo; original de trabalho em `/Users/mac/.opencode/pl
   `github.com/armel-felipe/sudoku-6x6` criado e v7 entregue em
   `https://armelfelipe.com.br/sudoku6/` (md5 local == remoto == servido;
   HTTP 200). README.md público adicionado ao repo.
+- 2026-12-20/21 — v8: trava de botões de número completos, arquivo único
+  canônico `sudoku_6x6.html`, regra de dispersão de dicas registrada no
+  Futuro. Tag v8 + release GitHub.
