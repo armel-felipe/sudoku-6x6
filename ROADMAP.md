@@ -47,3 +47,7 @@ Cópia canônica deste arquivo; original de trabalho em `/Users/mac/.opencode/pl
   agendados para o futuro com decisões de sequência e pontuação confirmadas.
 - 2026-12-20 — v7 concluída e testada (5 testes verdes); ROADMAP.md movido
   para a pasta do projeto como cópia canônica.
+- 2026-12-20 — Publicação: repo público
+  `github.com/armel-felipe/sudoku-6x6` criado e v7 entregue em
+  `https://armelfelipe.com.br/sudoku6/` (md5 local == remoto == servido;
+  HTTP 200). README.md público adicionado ao repo.
